@@ -2,7 +2,7 @@
 // Change VERSION whenever you publish a new site version.
 const VERSION = 'v1';
 const CACHE = 'app-' + VERSION;
-const CORE = ['/index.html', '/', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/')))
+        .catch(() => caches.match(req).then((r) => r || caches.match('./')))
     );
     return;
   }

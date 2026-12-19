@@ -11,7 +11,7 @@
 
   // Offline support and the Android install check both need the service worker.
   if ('serviceWorker' in navigator) {
-    addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+    addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
 
   var ua = navigator.userAgent;
