@@ -1,6 +1,6 @@
 // Service worker: lets the site install as an app and open on a poor connection.
 // Change VERSION whenever you publish a new site version.
-const VERSION = 'v2';
+const VERSION = 'v1';
 const CACHE = 'app-' + VERSION;
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
