@@ -85,6 +85,14 @@ main{max-width:1320px;margin:0 auto;padding:26px max(4vw,16px) 40px;display:grid
 .base{height:14px;margin:-2px 14% 0;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#f5f6fa,#c3c8d4 55%,#9ea4b3);box-shadow:inset 0 1px 0 #fff,0 6px 10px rgba(20,30,70,.22)}
 .name{margin:16px 2px 2px;font-family:Lora,Georgia,serif;font-size:22px;line-height:1.15;font-weight:700;color:var(--ink)}
 .name small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.themed{background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--tb) 38%,transparent),transparent 70%),linear-gradient(180deg,var(--card),light-dark(#f1f2f8,#1e1f2a))}
+.themed .stand{background:var(--pat),radial-gradient(70% 50% at 20% 8%,rgba(255,255,255,.6),transparent 60%),linear-gradient(150deg,var(--ta) 0%,var(--tb) 100%);background-size:132px 132px,auto,auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 -8px 18px color-mix(in srgb,var(--ti) 22%,transparent),0 10px 22px color-mix(in srgb,var(--ti) 28%,transparent)}
+.themed .stand{padding:30px 34px 34px}
+.themed .stand::after{inset:30px 34px 34px}
+.themed .stand img{border-radius:14px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 10px 24px color-mix(in srgb,var(--ti) 30%,transparent)}
+.themed .base{background:linear-gradient(180deg,var(--ta),var(--tb) 55%,color-mix(in srgb,var(--tb) 70%,var(--ti)))}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ti);background:color-mix(in srgb,var(--ta) 80%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tb) 70%,transparent)}
+@media (prefers-color-scheme:dark){.chip{color:#fff;background:color-mix(in srgb,var(--ti) 55%,transparent)}}
 </style>
 <main id="grid" aria-label="Demo AIQR cards"></main>
 
@@ -135,18 +143,32 @@ dialog::backdrop{background:rgba(10,10,24,.82);backdrop-filter:blur(6px)}
 <script>
 {
 const D=[
- {id:"aryan",n:"Aryan Institute",c:"Coaching institute",u:"coaching",p:"coaching@123",q:"https://aiqr-studio.vercel.app/s/AIQR-ARYANI-052552"},
- {id:"ayurvedic",n:"Ayurvedic Health Clinics",c:"Health clinic",u:"patil",p:"patil123",q:"https://aiqr-studio.vercel.app/s/AIQR-AYURVE-300392"},
- {id:"cake",n:"Cake World",c:"Bakery",u:"cake",p:"cake123",q:"https://aiqr-studio.vercel.app/s/AIQR-CAKEWO-478750"},
- {id:"chandani",n:"Chandani Fashion Collection",c:"Fashion store",u:"chandanicollection",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-CHANDA-520171"},
- {id:"drivenn",n:"Drivenn Car Washing",c:"Car wash",u:"drivenncarwashing",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-DRIVEN-223227"},
- {id:"patel",n:"Patel Jewellers",c:"Jewellery",u:"patel",p:"patel@123",q:"https://aiqr-studio.vercel.app/s/AIQR-PATELJ-207432"},
- {id:"shah",n:"Shah Real Estate",c:"Real estate",u:"shah",p:"shah123",q:"https://aiqr-studio.vercel.app/s/AIQR-SHAHRE-164291"},
- {id:"starbeauty",n:"Star Beauty Salon",c:"Beauty salon",u:"starbeautysalon",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-STARBE-341949"},
- {id:"wagh",n:"Wagh Supermarket",c:"Supermarket",u:"wagh",p:"wagh123",q:"https://aiqr-studio.vercel.app/s/AIQR-WAGHSU-606944"},
- {id:"yvr",n:"YVR Cafe",c:"Cafe",u:"vishal",p:"vishal@123",q:"https://aiqr-studio.vercel.app/s/AIQR-YVRCAF-865644"}
+ {id:"aryan",t:"coach",n:"Aryan Institute",c:"Coaching institute",u:"coaching",p:"coaching@123",q:"https://aiqr-studio.vercel.app/s/AIQR-ARYANI-052552"},
+ {id:"ayurvedic",t:"ayur",n:"Ayurvedic Health Clinics",c:"Health clinic",u:"patil",p:"patil123",q:"https://aiqr-studio.vercel.app/s/AIQR-AYURVE-300392"},
+ {id:"cake",t:"bake",n:"Cake World",c:"Bakery",u:"cake",p:"cake123",q:"https://aiqr-studio.vercel.app/s/AIQR-CAKEWO-478750"},
+ {id:"chandani",t:"fashion",n:"Chandani Fashion Collection",c:"Fashion store",u:"chandanicollection",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-CHANDA-520171"},
+ {id:"drivenn",t:"wash",n:"Drivenn Car Washing",c:"Car wash",u:"drivenncarwashing",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-DRIVEN-223227"},
+ {id:"patel",t:"gold",n:"Patel Jewellers",c:"Jewellery",u:"patel",p:"patel@123",q:"https://aiqr-studio.vercel.app/s/AIQR-PATELJ-207432"},
+ {id:"shah",t:"estate",n:"Shah Real Estate",c:"Real estate",u:"shah",p:"shah123",q:"https://aiqr-studio.vercel.app/s/AIQR-SHAHRE-164291"},
+ {id:"starbeauty",t:"salon",n:"Star Beauty Salon",c:"Beauty salon",u:"starbeautysalon",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-STARBE-341949"},
+ {id:"wagh",t:"market",n:"Wagh Supermarket",c:"Supermarket",u:"wagh",p:"wagh123",q:"https://aiqr-studio.vercel.app/s/AIQR-WAGHSU-606944"},
+ {id:"yvr",t:"cafe",n:"YVR Cafe",c:"Cafe",u:"vishal",p:"vishal@123",q:"https://aiqr-studio.vercel.app/s/AIQR-YVRCAF-865644"}
 ];
 const LOGIN="https://aiqr-studio.vercel.app/";
+const TH={
+ coach:{a:"#e4eeff",b:"#a9c6ff",ink:"#1d4fb8",e:["📚","✏️","🎓"]},
+ ayur:{a:"#e8f6e2",b:"#a8d9a0",ink:"#24733a",e:["🌿","🍃","🌱"]},
+ bake:{a:"#fff0f4",b:"#ffc3c9",ink:"#b8405a",e:["🧁","🎂","🍰"]},
+ fashion:{a:"#fbe8ff",b:"#e0b8ff",ink:"#8a2cc2",e:["👗","👠","👜"]},
+ wash:{a:"#e2f8ff",b:"#93dcf5",ink:"#0b6f93",e:["🚗","🫧","💧"]},
+ gold:{a:"#fff7dc",b:"#f0cf73",ink:"#8a6408",e:["💍","💎","✨"]},
+ estate:{a:"#e6f2ef",b:"#a9d3c9",ink:"#1d6b5c",e:["🏠","🏢","🔑"]},
+ salon:{a:"#ffe9f1",b:"#f7b3cf",ink:"#b02a66",e:["💅","💄","✂️"]},
+ market:{a:"#fff3df",b:"#c6e7a6",ink:"#3f7a17",e:["🛒","🍎","🥦"]},
+ cafe:{a:"#f6ebdf",b:"#d9b48f",ink:"#7a4a1f",e:["☕","🥐","🍪"]}
+};
+const pat=e=>`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='132' height='132'><g font-size='28' opacity='.7' font-family='Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif'><text x='10' y='36' transform='rotate(-14 22 26)'>${e[0]}</text><text x='76' y='58' transform='rotate(12 88 48)'>${e[1]}</text><text x='30' y='112' transform='rotate(8 42 100)'>${e[2]}</text><text x='94' y='124' transform='rotate(-10 106 112)'>${e[0]}</text></g></svg>`).replace(/'/g,"%27")}')`;
+const thStyle=d=>{const t=TH[d.t];return `--ta:${t.a};--tb:${t.b};--ti:${t.ink};--pat:${pat(t.e)}`};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ico={copy:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
@@ -154,13 +176,13 @@ open:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="curren
 zoom:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>'};
 const msg=d=>`${d.n} – AIQR demo\nAIQR page: ${d.q}\nLogin: ${LOGIN}\nUsername: ${d.u}\nPassword: ${d.p}`;
 
-const card=(d,i)=>`<article class="card" data-i="${i}">
+const card=(d,i)=>`<article class="card themed" data-i="${i}" style="${thStyle(d)}">
  <button class="stand" data-zoom="${i}" aria-label="Enlarge ${esc(d.n)} AIQR to scan">
   <span class="zoom">${ico.zoom}Tap to enlarge</span>
   <img src="${esc(d.id)}.webp" width="864" height="1152" loading="${i<4?'eager':'lazy'}" decoding="async" alt="${esc(d.n)} AIQR standee with QR code">
  </button>
  <div class="base" aria-hidden="true"></div>
- <h2 class="name">${esc(d.n)}<small>${esc(d.c)}</small></h2>
+ <h2 class="name">${esc(d.n)}<small><span class="chip">${TH[d.t].e[0]} ${esc(d.c)}</span></small></h2>
  <div class="plate">
   <div class="row"><span>Username</span><code>${esc(d.u)}</code><button class="btn sm" data-copy="u" data-i="${i}" aria-label="Copy username ${esc(d.u)}">${ico.copy}</button></div>
   <div class="row"><span>Password</span><code>${esc(d.p)}</code><button class="btn sm" data-copy="p" data-i="${i}" aria-label="Copy password for ${esc(d.n)}">${ico.copy}</button></div>
