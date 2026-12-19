@@ -24,6 +24,15 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#7a3dff">
+<meta name="application-name" content="AIQR Demo">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AIQR Demo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 
@@ -204,5 +213,6 @@ addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")step(-1
 addEventListener("claude:export",e=>e.detail.setRows("#grid",D.map(d=>({Business:d.n,Type:d.c,Username:d.u,Password:d.p,"AIQR page":d.q,Login:LOGIN}))));
 }
 </script>
+<script src="/install.js" defer></script>
 </body>
 </html>
