@@ -191,7 +191,7 @@ dialog::backdrop{background:#000}
 
 <main class="wrap"><div id="grid"></div></main>
 
-<footer class="wrap">Demo accounts for sales meetings. Log in opens a demo portal with that business’s username and password already filled in. Its customers and numbers are sample data. Tap a standee to show it full screen, then let the client scan it with their own phone.</footer>
+<footer class="wrap">Demo accounts for sales meetings. Log in opens AIQR Studio with that demo’s username and password, and also copies the password in case the form opens empty. Tap a standee to show it full screen, then let the client scan it with their own phone.</footer>
 
 <dialog id="stage" aria-labelledby="stName">
   <div class="stage">
@@ -245,7 +245,7 @@ const I={
  zoom:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
 };
 const msg=d=>`*${d.n}* – AIQR demo\n\nScan page: ${d.q}\n\nAIQR Studio login: ${LOGIN}\nUsername: ${d.u}\nPassword: ${d.p}`;
-const loginHref=d=>"login/#"+d.id;
+const loginHref=d=>LOGIN+"customers?u="+encodeURIComponent(d.u)+"&p="+encodeURIComponent(d.p);
 const waHref=d=>"https://wa.me/?text="+encodeURIComponent(msg(d));
 
 const card=(d,i)=>`<article class="card">
@@ -264,7 +264,7 @@ const card=(d,i)=>`<article class="card">
    <a class="btn wa" href="${esc(waHref(d))}" target="_blank" rel="noopener" aria-label="Send ${esc(d.n)} details on WhatsApp">${I.wa}WhatsApp</a>
   </div>
   <div class="more">
-   <a href="${esc(loginHref(d))}" target="_blank" rel="noopener" aria-label="Open the demo login for ${esc(d.n)}">${I.login}Log in</a>
+   <a href="${esc(loginHref(d))}" target="_blank" rel="noopener" data-login="${i}" aria-label="Log in to AIQR Studio as ${esc(d.n)}">${I.login}Log in</a>
    <a href="${esc(d.q)}" target="_blank" rel="noopener" aria-label="Open ${esc(d.n)} scan page">${I.open}Scan page</a>
    <button data-copy="all" data-i="${i}">${I.copy}Copy all</button>
   </div>
@@ -332,6 +332,7 @@ frame.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx;
 
 grid.addEventListener("click",e=>{
   const s=e.target.closest("[data-show]");if(s){open(+s.dataset.show);return}
+  const lg=e.target.closest("[data-login]");if(lg){const d=D[+lg.dataset.login];try{navigator.clipboard.writeText(d.p).then(()=>toast(`Opening Studio as ${d.u}. Password copied`),()=>{})}catch(_){}return}
   const c=e.target.closest("[data-copy]");if(!c)return;
   const d=D[+c.dataset.i],k=c.dataset.copy;
   if(k==="u")copy(d.u,c,"Username");else if(k==="p")copy(d.p,c,"Password");else copy(msg(d),c,d.n+" details");
