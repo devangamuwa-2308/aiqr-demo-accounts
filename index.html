@@ -245,7 +245,7 @@ const I={
  zoom:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
 };
 const msg=d=>`*${d.n}* – AIQR demo\n\nScan page: ${d.q}\n\nAIQR Studio login: ${LOGIN}\nUsername: ${d.u}\nPassword: ${d.p}`;
-const loginHref=d=>LOGIN+"customers?u="+encodeURIComponent(d.u)+"&p="+encodeURIComponent(d.p);
+const loginHref=d=>LOGIN+"customers#u="+encodeURIComponent(d.u)+"&p="+encodeURIComponent(d.p);
 const waHref=d=>"https://wa.me/?text="+encodeURIComponent(msg(d));
 
 const card=(d,i)=>`<article class="card">
