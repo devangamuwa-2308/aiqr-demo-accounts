@@ -3,213 +3,340 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AIQR Demo Accounts</title>
-<meta name="claude:search" content="A gallery of ten demo AIQR counter standees, each showing a business QR code with its AIQR Studio login username and password. Colleagues can search a business, copy the login, open the AIQR page or enlarge the QR to scan it from the screen. Styled as glossy acrylic standees on a desk with raised, pressable buttons, like a skeuomorphic product showcase.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A sales tool for showing AIQR to new clients: ten demo businesses, each with its counter standee QR, AIQR Studio username and password. Pick a business by industry or search, show its QR full screen for the client to scan, send its details on WhatsApp, or open AIQR Studio with the demo login filled in. Clean Apple-style light design with the AIQR brand gradient used only on the scan frame.">
 <style>
 :root{color-scheme:light;
---bg:light-dark(#eceef5,#14151c);--bg2:light-dark(#f7f3fb,#1c1d27);
---ink:light-dark(#171a2b,#eef0fa);--mute:light-dark(#5b6078,#a3a8c2);
---card:light-dark(#fbfbfe,#22232f);--line:light-dark(#ffffff,#33354a);
---well:light-dark(#e6e8f1,#181922);--blue:#2f7bff;--violet:#8b3dff;--pink:#ff2d87;--red:#e34b4b;--teal:#0f6e66;
---grad:linear-gradient(100deg,#2f9bff,#7a3dff 50%,#ff2d87);
---lift:light-dark(rgba(40,44,80,.16),rgba(0,0,0,.5))}
+  --bg:light-dark(#f5f5f7,#000);
+  --card:light-dark(#fff,#1c1c1e);
+  --fill:light-dark(#f2f2f4,#2c2c2e);
+  --fill-hi:light-dark(#e8e8ec,#3a3a3c);
+  --ink:light-dark(#1d1d1f,#f5f5f7);
+  --ink-2:light-dark(#6e6e73,#98989d);
+  --sep:light-dark(rgba(60,60,67,.14),rgba(84,84,88,.55));
+  --accent:#5b2ee0;
+  --accent-ink:light-dark(#5b2ee0,#b9a3ff);
+  --accent-soft:light-dark(#efeafd,#2a2440);
+  --wa:light-dark(#0b7a3b,#3ddc84);
+  --wa-soft:light-dark(#e8f5ec,#16301f);
+  --brand:linear-gradient(135deg,#2f9bff,#7a3dff 50%,#ff2d87);
+  --r-card:22px;--r-ctl:12px;
+  --shadow:light-dark(0 1px 2px rgba(0,0,0,.04),0 0 0 transparent);
+  --pad:max(20px,env(safe-area-inset-left));
+  --seg-on:light-dark(#fff,#636366);
+}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
-body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,light-dark(#dff1ff,#18243a),transparent 60%),radial-gradient(1000px 600px at 100% 0%,light-dark(#ffe3f1,#2a1830),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px;border-radius:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header */
+.top{padding-top:max(28px,env(safe-area-inset-top));padding-bottom:6px;display:flex;align-items:center;gap:14px}
+.mark{width:40px;height:40px;border-radius:11px;flex:none;position:relative;background:var(--card);box-shadow:inset 0 0 0 1px var(--sep)}
+.mark::before,.mark::after{content:"";position:absolute;width:12px;height:12px;border:2.5px solid transparent;border-image:var(--brand) 1}
+.mark::before{left:7px;top:7px;border-right:0;border-bottom:0}
+.mark::after{right:7px;bottom:7px;border-left:0;border-top:0}
+.mark i{position:absolute;inset:14px;border-radius:2px;background:var(--ink);opacity:.9}
+.top h1{margin:0;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em;flex:1}
+.top h1 small{display:block;font-size:14px;font-weight:400;color:var(--ink-2);letter-spacing:0}
+.link-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--sep);text-decoration:none;font-size:15px;font-weight:600;color:var(--accent-ink);white-space:nowrap}
+.link-btn svg.i{width:17px;height:17px}
+@media (hover:hover){.link-btn:hover{background:var(--fill)}}
+
+/* Toolbar: sticky so search and filters stay at hand while scrolling */
+.bar{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+@media (prefers-reduced-transparency:reduce){.bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+.bar.stuck{box-shadow:0 1px 0 var(--sep)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search svg.i{position:absolute;left:11px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--ink-2);pointer-events:none}
+#q{width:100%;height:44px;border:0;border-radius:var(--r-ctl);background:var(--card);box-shadow:inset 0 0 0 1px var(--sep);padding:0 12px 0 38px;font-size:17px;appearance:none}
+#q::placeholder{color:var(--ink-2)}
+#q::-webkit-search-cancel-button{cursor:pointer}
+.seg{display:flex;gap:2px;padding:2px;border-radius:11px;background:var(--fill-hi);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:9px;font-size:15px;font-weight:500;white-space:nowrap;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--seg-on);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.count{margin:6px 0 0;font-size:13px;color:var(--ink-2);width:100%}
+
+/* Grid of businesses */
+main{padding-top:8px;padding-bottom:28px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:20px}
+.card{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.thumb{display:block;position:relative;border:0;padding:0;margin:0;background:#eef1fb;cursor:zoom-in}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:864/880;object-fit:cover;object-position:50% 0}
+.thumb .hint{position:absolute;left:50%;bottom:12px;translate:-50% 0;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(29,29,31,.78);color:#fff;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s}
+@media (hover:hover){.thumb:hover .hint{opacity:1}}
+.thumb:focus-visible .hint{opacity:1}
+.thumb:focus-visible{outline-offset:-4px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.title h2{margin:0;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.title .kind{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.creds{margin:0;border-radius:14px;background:var(--fill);overflow:hidden}
+.cred{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;min-height:44px;width:100%;border:0;background:none;padding:0 12px;text-align:left;gap:6px}
+.cred+.cred{box-shadow:inset 0 .5px 0 var(--sep)}
+.cred dt{font-size:13px;color:var(--ink-2)}
+.cred dd{margin:0;font:500 15px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cred .c{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;border-radius:10px;color:var(--accent-ink)}
+.cred .c svg.i{width:18px;height:18px}
+.cred .c.ok{color:var(--wa)}
+@media (hover:hover){.cred .c:hover{background:var(--fill-hi)}}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 10px;white-space:nowrap;border:0;border-radius:var(--r-ctl);font-size:15px;font-weight:600;text-decoration:none;transition:transform .12s cubic-bezier(.2,.8,.2,1),filter .12s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#fff}
+.acts .btn svg.i{width:18px;height:18px}
+@media (hover:hover){.btn.primary:hover{filter:brightness(1.12)}.btn.wa:hover,.btn.plain:hover{filter:brightness(.97)}}
+.btn.wa{background:var(--wa-soft);color:var(--wa)}
+.btn.plain{background:var(--fill);color:var(--ink)}
+.more{display:flex;gap:4px;justify-content:space-between;margin:-4px -6px -6px}
+.more a,.more button{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;white-space:nowrap;border:0;background:none;font-size:14px;color:var(--accent-ink);text-decoration:none;border-radius:8px}
+.more svg.i{width:16px;height:16px}
+.empty{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--ink-2)}
+.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+.empty button{margin-top:14px}
+footer{padding-bottom:max(36px,env(safe-area-inset-bottom));font-size:13px;color:var(--ink-2)}
+
+/* Compact width: rows instead of tall cards, so a rep sees more businesses at once */
+@media (max-width:599px){
+  #grid{gap:12px}
+  .card{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto;column-gap:0}
+  .thumb{grid-row:1/span 2;align-self:stretch;background:#eef1fb}
+  .thumb img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 30%}
+  .thumb .hint{display:none}
+  .body{padding:12px 14px 14px;gap:10px}
+  .title{flex-direction:column;gap:1px;align-items:flex-start}
+  .title h2{font-size:17px}
+  .cred{grid-template-columns:70px minmax(0,1fr) auto;padding:0 10px}
+  .cred dd{font-size:14px}
+  .top h1{font-size:20px}
+  .link-btn .long{display:none}
+  .more svg.i{display:none}
+}
+
+/* Scan stage: full-screen, dark, the QR as large as the screen allows */
+dialog{padding:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#000;color:#f5f5f7;overscroll-behavior:contain}
+dialog::backdrop{background:#000}
+.stage{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.st-top{display:flex;align-items:center;gap:12px;min-height:52px}
+.st-top .who{flex:1;min-width:0}
+.st-top b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-top span{font-size:13px;color:#98989d}
+.round{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:#2c2c2e;color:#f5f5f7;flex:none}
+@media (hover:hover){.round:hover{background:#3a3a3c}}
+.mid{container-type:size;display:grid;place-items:center;min-height:0;padding:16px}
+.frame{position:relative;width:min(100cqw,75cqh,660px);aspect-ratio:864/1152;touch-action:pan-y}
+.frame img{width:100%;height:100%;object-fit:contain;border-radius:20px;background:#fff;display:block}
+.brk{position:absolute;width:15%;aspect-ratio:1;border:5px solid transparent;border-image:var(--brand) 1;pointer-events:none;transition:inset .5s cubic-bezier(.2,.9,.2,1),opacity .3s}
+.brk.tl{left:-12px;top:-12px;border-right:0;border-bottom:0}
+.brk.tr{right:-12px;top:-12px;border-left:0;border-bottom:0}
+.brk.bl{left:-12px;bottom:-12px;border-right:0;border-top:0}
+.brk.br{right:-12px;bottom:-12px;border-left:0;border-top:0}
+.frame.lock .brk{animation:lock .55s cubic-bezier(.2,.9,.2,1) both}
+.frame.lock .brk.tl{--dx:-14px;--dy:-14px}.frame.lock .brk.tr{--dx:14px;--dy:-14px}.frame.lock .brk.bl{--dx:-14px;--dy:14px}.frame.lock .brk.br{--dx:14px;--dy:14px}
+@keyframes lock{from{transform:translate(calc(var(--dx)*2),calc(var(--dy)*2));opacity:0}to{transform:none;opacity:1}}
+.st-foot{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
+.st-foot p{margin:0;font-size:15px;color:#c7c7cc;text-align:center}
+.st-row{display:flex;align-items:center;gap:10px;width:100%;max-width:520px}
+.st-row .btn{flex:1}
+.st-row .btn.wa{background:#16301f;color:#3ddc84}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#48484a}
+.dots i.on{background:#f5f5f7}
+@media (max-height:560px) and (orientation:landscape){.st-foot p,.dots{display:none}.st-foot{padding-top:8px}}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));translate:-50% 12px;opacity:0;padding:11px 16px;border-radius:999px;background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f);font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;pointer-events:none;transition:opacity .2s,translate .25s cubic-bezier(.2,.9,.2,1);z-index:50;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;translate:-50% 0}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-contrast:more){:root{--ink-2:light-dark(#3a3a3c,#d1d1d6);--sep:light-dark(rgba(0,0,0,.4),rgba(255,255,255,.5))}.card{box-shadow:inset 0 0 0 1px var(--sep)}}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#7a3dff">
+<meta name="theme-color" content="#f5f5f7">
 <meta name="application-name" content="AIQR Demo">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AIQR Demo">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 
-<style>
-header{padding:clamp(22px,4vw,44px) max(4vw,16px) 8px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:end}
-.brand{display:flex;align-items:center;gap:14px}
-.logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#fff,#eceff8);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 6px rgba(60,70,120,.12),0 6px 14px var(--lift),0 1px 2px rgba(0,0,0,.12);font-weight:800;font-size:17px;letter-spacing:-.02em}
-.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0;letter-spacing:-.03em;font-weight:800}
-.sub{margin:10px 0 0;color:var(--mute);max-width:60ch}
-.login{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.tools{max-width:1320px;margin:18px auto 0;padding:0 max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.search{flex:1 1 280px;position:relative}
-.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--mute);pointer-events:none}
-#q{width:100%;height:52px;border-radius:16px;border:0;padding:0 16px 0 46px;font-size:16px;background:var(--well);box-shadow:inset 0 2px 5px rgba(20,24,60,.16),inset 0 -1px 0 var(--line),0 1px 0 var(--line)}
-#q::placeholder{color:var(--mute)}
-.count{color:var(--mute);font-weight:600;font-size:15px;padding:0 4px}
-@media(max-width:720px){header{grid-template-columns:1fr}.login{justify-content:flex-start}}
-</style>
-<header>
-  <div>
-    <div class="brand"><div class="logo" aria-hidden="true"><b>AIQR</b></div><h1>AIQR Demo Accounts</h1></div>
-    <p class="sub">Ten demo businesses for showing new clients. Scan a standee, or log in to AIQR Studio with the username and password on its card.</p>
-  </div>
-  <div class="login">
-    <a class="btn primary" href="https://aiqr-studio.vercel.app/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-      Open AIQR Studio login</a>
-  </div>
+<header class="wrap top">
+  <div class="mark" aria-hidden="true"><i></i></div>
+  <h1>AIQR demo accounts<small>Pick a business like your client’s and show it live</small></h1>
+  <a class="link-btn" href="https://aiqr-studio.vercel.app/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg><span>Studio<span class="long"> login</span></span></a>
 </header>
-<div class="tools">
-  <label class="search"><span class="sr">Search businesses</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search a business or username" autocomplete="off">
-  </label>
-  <span class="count" id="count" aria-live="polite">10 demo AIQRs</span>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <label class="search"><span class="sr">Search businesses</span>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search business or username" autocomplete="off" enterkeyhint="search">
+    </label>
+    <div class="seg" role="group" aria-label="Filter by industry" id="seg"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
 </div>
 
-<style>
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-main{max-width:1320px;margin:0 auto;padding:26px max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 26px}
-.card{position:relative;border-radius:28px;padding:16px 16px 18px;background:linear-gradient(180deg,var(--card),light-dark(#f1f2f8,#1e1f2a));box-shadow:inset 0 1px 0 var(--line),inset 0 -2px 0 light-dark(rgba(60,70,120,.06),rgba(0,0,0,.3)),0 1px 2px rgba(0,0,0,.08),0 14px 34px var(--lift);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 var(--line),0 2px 4px rgba(0,0,0,.08),0 24px 48px var(--lift)}}
-.stand{position:relative;display:block;width:100%;padding:10px;border:0;border-radius:20px;cursor:zoom-in;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(230,236,250,.55));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -6px 14px rgba(120,130,190,.18),0 8px 18px rgba(30,40,90,.18)}
-.stand img{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:12px;background:#f3eefa}
-.stand::after{content:"";position:absolute;inset:10px;border-radius:12px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18) 100%)}
-.zoom{position:absolute;right:18px;top:18px;z-index:1;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#1d2140;background:rgba(255,255,255,.86);box-shadow:0 2px 8px rgba(0,0,0,.14);opacity:0;transition:opacity .2s}
-.stand:hover .zoom,.stand:focus-visible .zoom{opacity:1}
-@media(hover:none){.zoom{opacity:1}}
-.base{height:14px;margin:-2px 14% 0;border-radius:0 0 12px 12px;background:linear-gradient(180deg,#f5f6fa,#c3c8d4 55%,#9ea4b3);box-shadow:inset 0 1px 0 #fff,0 6px 10px rgba(20,30,70,.22)}
-.name{margin:16px 2px 2px;font-family:Lora,Georgia,serif;font-size:22px;line-height:1.15;font-weight:700;color:var(--ink)}
-.name small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
-</style>
-<main id="grid" aria-label="Demo AIQR cards"></main>
+<main class="wrap"><div id="grid"></div></main>
 
-<style>
-.plate{margin-top:14px;border-radius:18px;padding:6px;background:var(--well);box-shadow:inset 0 2px 6px rgba(20,24,60,.15),inset 0 -1px 0 var(--line)}
-.row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 6px 6px 12px}
-.row+.row{border-top:1px dashed light-dark(#c9ccdb,#34364a)}
-.row span{font-size:13px;font-weight:600;color:var(--mute)}
-.row code{font:700 16px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere;color:var(--ink)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:15px;color:var(--ink);background:linear-gradient(180deg,light-dark(#ffffff,#33354a),light-dark(#e9ebf3,#262838));box-shadow:inset 0 1px 0 light-dark(#fff,#454860),0 3px 0 light-dark(#c6cad8,#101119),0 6px 12px var(--lift);transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 light-dark(#fff,#454860),0 0 0 light-dark(#c6cad8,#101119),0 2px 4px var(--lift)}
-.btn.primary{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 50%),var(--grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #6b1f9e,0 8px 18px rgba(122,61,255,.35);text-shadow:0 1px 1px rgba(0,0,0,.2)}
-.btn.primary:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 #6b1f9e,0 2px 6px rgba(122,61,255,.3)}
-.btn.sm{min-height:44px;min-width:44px;padding:0 12px;font-size:14px;border-radius:12px}
-.btn.wide{grid-column:1/-1}
-.btn.ok{color:#0b7a4b}
-.empty{grid-column:1/-1;text-align:center;padding:50px 16px;color:var(--mute);font-weight:600}
-footer{max-width:1320px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(--mute);font-size:14px}
-</style>
+<footer class="wrap">Demo accounts for sales meetings. Log in opens AIQR Studio with that demo’s username and password, and also copies the password in case the form opens empty. Tap a standee to show it full screen, then let the client scan it with their own phone.</footer>
 
-<style>
-dialog{border:0;padding:0;background:transparent;max-width:min(94vw,560px);width:100%;color:#fff}
-dialog::backdrop{background:rgba(10,10,24,.82);backdrop-filter:blur(6px)}
-.lb{display:grid;gap:12px;justify-items:center}
-.lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:18px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.lbbar{display:flex;gap:10px;align-items:center;width:100%}
-.lbbar b{flex:1;text-align:center;font-family:Lora,Georgia,serif;font-size:19px}
-.lbbar .btn{color:#1d2140}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;padding:12px 18px;border-radius:14px;background:#1b1d2e;color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.25s;pointer-events:none;z-index:9}
-.toast.on{translate:-50% 0;opacity:1}
-</style>
-<dialog id="lb" aria-label="AIQR enlarged">
-  <div class="lb">
-    <img id="lbimg" alt="">
-    <div class="lbbar">
-      <button class="btn sm" id="prev" aria-label="Previous AIQR">‹</button>
-      <b id="lbname"></b>
-      <button class="btn sm" id="next" aria-label="Next AIQR">›</button>
-      <button class="btn sm" id="close" aria-label="Close">✕</button>
+<dialog id="stage" aria-labelledby="stName">
+  <div class="stage">
+    <div class="st-top">
+      <div class="who"><b id="stName"></b><span id="stKind"></span></div>
+      <button class="round" id="stClose" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="mid"><div class="frame" id="frame">
+      <img id="stImg" alt="">
+      <span class="brk tl"></span><span class="brk tr"></span><span class="brk bl"></span><span class="brk br"></span>
+    </div></div>
+    <div class="st-foot">
+      <p>Ask the client to scan with their phone camera</p>
+      <div class="st-row">
+        <button class="round" id="stPrev" aria-label="Previous business"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <a class="btn wa" id="stWa" target="_blank" rel="noopener"></a>
+        <button class="round" id="stNext" aria-label="Next business"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
   </div>
 </dialog>
-<div class="toast" id="toast" role="status"></div>
 
-<footer>These are demo accounts made for showing new clients. All ten log in at aiqr-studio.vercel.app. Tap a standee to enlarge it and scan it with a second phone.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-const D=[
- {id:"aryan",n:"Aryan Institute",c:"Coaching institute",u:"coaching",p:"coaching@123",q:"https://aiqr-studio.vercel.app/s/AIQR-ARYANI-052552"},
- {id:"ayurvedic",n:"Ayurvedic Health Clinics",c:"Health clinic",u:"patil",p:"patil123",q:"https://aiqr-studio.vercel.app/s/AIQR-AYURVE-300392"},
- {id:"cake",n:"Cake World",c:"Bakery",u:"cake",p:"cake123",q:"https://aiqr-studio.vercel.app/s/AIQR-CAKEWO-478750"},
- {id:"chandani",n:"Chandani Fashion Collection",c:"Fashion store",u:"chandanicollection",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-CHANDA-520171"},
- {id:"drivenn",n:"Drivenn Car Washing",c:"Car wash",u:"drivenncarwashing",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-DRIVEN-223227"},
- {id:"patel",n:"Patel Jewellers",c:"Jewellery",u:"patel",p:"patel@123",q:"https://aiqr-studio.vercel.app/s/AIQR-PATELJ-207432"},
- {id:"shah",n:"Shah Real Estate",c:"Real estate",u:"shah",p:"shah123",q:"https://aiqr-studio.vercel.app/s/AIQR-SHAHRE-164291"},
- {id:"starbeauty",n:"Star Beauty Salon",c:"Beauty salon",u:"starbeautysalon",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-STARBE-341949"},
- {id:"wagh",n:"Wagh Supermarket",c:"Supermarket",u:"wagh",p:"wagh123",q:"https://aiqr-studio.vercel.app/s/AIQR-WAGHSU-606944"},
- {id:"yvr",n:"YVR Cafe",c:"Cafe",u:"vishal",p:"vishal@123",q:"https://aiqr-studio.vercel.app/s/AIQR-YVRCAF-865644"}
-];
 const LOGIN="https://aiqr-studio.vercel.app/";
+const GROUPS=[["all","All"],["food","Food & retail"],["style","Style"],["svc","Services"]];
+const D=[
+ {id:"yvr",n:"YVR Cafe",c:"Cafe",g:"food",u:"vishal",p:"vishal@123",q:"https://aiqr-studio.vercel.app/s/AIQR-YVRCAF-865644"},
+ {id:"cake",n:"Cake World",c:"Bakery",g:"food",u:"cake",p:"cake123",q:"https://aiqr-studio.vercel.app/s/AIQR-CAKEWO-478750"},
+ {id:"wagh",n:"Wagh Supermarket",c:"Supermarket",g:"food",u:"wagh",p:"wagh123",q:"https://aiqr-studio.vercel.app/s/AIQR-WAGHSU-606944"},
+ {id:"starbeauty",n:"Star Beauty Salon",c:"Beauty salon",g:"style",u:"starbeautysalon",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-STARBE-341949"},
+ {id:"chandani",n:"Chandani Fashion Collection",c:"Fashion store",g:"style",u:"chandanicollection",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-CHANDA-520171"},
+ {id:"patel",n:"Patel Jewellers",c:"Jewellery",g:"style",u:"patel",p:"patel@123",q:"https://aiqr-studio.vercel.app/s/AIQR-PATELJ-207432"},
+ {id:"aryan",n:"Aryan Institute",c:"Coaching institute",g:"svc",u:"coaching",p:"coaching@123",q:"https://aiqr-studio.vercel.app/s/AIQR-ARYANI-052552"},
+ {id:"ayurvedic",n:"Ayurvedic Health Clinics",c:"Health clinic",g:"svc",u:"patil",p:"patil123",q:"https://aiqr-studio.vercel.app/s/AIQR-AYURVE-300392"},
+ {id:"drivenn",n:"Drivenn Car Washing",c:"Car wash",g:"svc",u:"drivenncarwashing",p:"client123",q:"https://aiqr-studio.vercel.app/s/AIQR-DRIVEN-223227"},
+ {id:"shah",n:"Shah Real Estate",c:"Real estate",g:"svc",u:"shah",p:"shah123",q:"https://aiqr-studio.vercel.app/s/AIQR-SHAHRE-164291"}
+];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ico={copy:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
-open:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>',
-zoom:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>'};
-const msg=d=>`${d.n} – AIQR demo\nAIQR page: ${d.q}\nLogin: ${LOGIN}\nUsername: ${d.u}\nPassword: ${d.p}`;
+const I={
+ copy:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+ qr:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="7.5" y="7.5" width="9" height="9" rx="1"/></svg>',
+ wa:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.2z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" fill="currentColor" stroke-width="1"/></svg>',
+ open:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>',
+ login:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg>',
+ zoom:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
+};
+const msg=d=>`*${d.n}* – AIQR demo\n\nScan page: ${d.q}\n\nAIQR Studio login: ${LOGIN}\nUsername: ${d.u}\nPassword: ${d.p}`;
+const loginHref=d=>LOGIN+"?u="+encodeURIComponent(d.u)+"&p="+encodeURIComponent(d.p);
+const waHref=d=>"https://wa.me/?text="+encodeURIComponent(msg(d));
 
-const card=(d,i)=>`<article class="card" data-i="${i}">
- <button class="stand" data-zoom="${i}" aria-label="Enlarge ${esc(d.n)} AIQR to scan">
-  <span class="zoom">${ico.zoom}Tap to enlarge</span>
-  <img src="${esc(d.id)}.webp" width="864" height="1152" loading="${i<4?'eager':'lazy'}" decoding="async" alt="${esc(d.n)} AIQR standee with QR code">
+const card=(d,i)=>`<article class="card">
+ <button class="thumb" data-show="${i}" aria-label="Show ${esc(d.n)} QR full screen">
+  <img src="${esc(d.id)}.webp" width="864" height="1152" loading="${i<4?"eager":"lazy"}" decoding="async" alt="">
+  <span class="hint">${I.zoom}Show full screen</span>
  </button>
- <div class="base" aria-hidden="true"></div>
- <h2 class="name">${esc(d.n)}<small>${esc(d.c)}</small></h2>
- <div class="plate">
-  <div class="row"><span>Username</span><code>${esc(d.u)}</code><button class="btn sm" data-copy="u" data-i="${i}" aria-label="Copy username ${esc(d.u)}">${ico.copy}</button></div>
-  <div class="row"><span>Password</span><code>${esc(d.p)}</code><button class="btn sm" data-copy="p" data-i="${i}" aria-label="Copy password for ${esc(d.n)}">${ico.copy}</button></div>
- </div>
- <div class="acts">
-  <a class="btn primary" href="${esc(d.q)}" target="_blank" rel="noopener">${ico.open}Open AIQR</a>
-  <a class="btn" href="${LOGIN}" target="_blank" rel="noopener">Login</a>
-  <button class="btn wide" data-copy="all" data-i="${i}">${ico.copy}Copy details for WhatsApp</button>
+ <div class="body">
+  <div class="title"><h2>${esc(d.n)}</h2><span class="kind">${esc(d.c)}</span></div>
+  <dl class="creds">
+   <div class="cred"><dt>Username</dt><dd>${esc(d.u)}</dd><button class="c" data-copy="u" data-i="${i}" aria-label="Copy username ${esc(d.u)}">${I.copy}</button></div>
+   <div class="cred"><dt>Password</dt><dd>${esc(d.p)}</dd><button class="c" data-copy="p" data-i="${i}" aria-label="Copy password for ${esc(d.n)}">${I.copy}</button></div>
+  </dl>
+  <div class="acts">
+   <button class="btn primary" data-show="${i}">${I.qr}Show QR</button>
+   <a class="btn wa" href="${esc(waHref(d))}" target="_blank" rel="noopener" aria-label="Send ${esc(d.n)} details on WhatsApp">${I.wa}WhatsApp</a>
+  </div>
+  <div class="more">
+   <a href="${esc(loginHref(d))}" target="_blank" rel="noopener" data-login="${i}" aria-label="Log in to AIQR Studio as ${esc(d.n)}">${I.login}Log in</a>
+   <a href="${esc(d.q)}" target="_blank" rel="noopener" aria-label="Open ${esc(d.n)} scan page">${I.open}Scan page</a>
+   <button data-copy="all" data-i="${i}">${I.copy}Copy all</button>
+  </div>
  </div>
 </article>`;
 
-const grid=$("grid"),q=$("q"),count=$("count");
-let shown=D.map((_,i)=>i);
+/* Filters */
+const grid=$("grid"),q=$("q"),count=$("count"),seg=$("seg");
+let group="all",shown=[];
+seg.innerHTML=GROUPS.map(([k,l])=>`<button data-g="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+seg.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;group=b.dataset.g;
+  seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 function render(){
   const t=q.value.trim().toLowerCase();
-  shown=D.map((d,i)=>i).filter(i=>!t||[D[i].n,D[i].c,D[i].u].join(" ").toLowerCase().includes(t));
-  grid.innerHTML=shown.length?shown.map(i=>card(D[i],i)).join(""):`<p class="empty">No demo AIQR matches “${esc(q.value)}”.</p>`;
-  count.textContent=shown.length===D.length?`${D.length} demo AIQRs`:`${shown.length} of ${D.length}`;
+  shown=D.map((_,i)=>i).filter(i=>(group==="all"||D[i].g===group)&&(!t||[D[i].n,D[i].c,D[i].u].join(" ").toLowerCase().includes(t)));
+  grid.innerHTML=shown.length?shown.map(i=>card(D[i],i)).join("")
+    :`<div class="empty"><b>No demo matches “${esc(q.value||GROUPS.find(g=>g[0]===group)[1])}”</b>Try a business name, an industry like “cafe”, or a username.<br><button class="btn plain" id="reset">Show all ten</button></div>`;
+  count.textContent=shown.length===D.length?`${D.length} demo businesses`:`${shown.length} of ${D.length} demo businesses`;
 }
 q.addEventListener("input",render);
+grid.addEventListener("click",e=>{if(e.target.id==="reset"){q.value="";group="all";seg.querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-pressed",k===0));render();q.focus()}});
 render();
 
+/* Sticky bar separator only once it sticks */
+const bar=$("bar");
+new IntersectionObserver(([en])=>bar.classList.toggle("stuck",en.intersectionRatio<1),{threshold:1,rootMargin:"-1px 0px 0px 0px"}).observe(bar);
+
+/* Copy */
 let tt;
-function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
+function toast(s){const e=$("toast");e.innerHTML=I.check+esc(s);e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)}
 async function copy(text,btn,label){
-  try{await navigator.clipboard.writeText(text)}catch(e){
-    const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
-    let ok=false;try{ok=document.execCommand("copy")}catch(_){}
-    ta.remove();if(!ok){toast("Couldn't copy – select the text instead");return}
+  let ok=true;
+  try{await navigator.clipboard.writeText(text)}catch(_){
+    const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand("copy")}catch(__){ok=false}ta.remove();
   }
-  toast(label+" copied");btn.classList.add("ok");setTimeout(()=>btn.classList.remove("ok"),1400);
+  if(!ok){toast("Couldn’t copy. Select the text and copy it instead");return}
+  toast(label+" copied");
+  if(btn.classList.contains("c")){const h=btn.innerHTML;btn.classList.add("ok");btn.innerHTML=I.check;setTimeout(()=>{btn.classList.remove("ok");btn.innerHTML=h},1400)}
 }
 
-const lb=$("lb");let cur=0;
-function show(i){cur=i;const d=D[i];$("lbimg").src=`${d.id}.webp`;$("lbimg").alt=`${d.n} AIQR, enlarged for scanning`;$("lbname").textContent=d.n}
-function step(n){const k=shown.indexOf(cur);const list=shown.length?shown:D.map((_,i)=>i);show(list[(Math.max(k,0)+n+list.length)%list.length])}
+/* Scan stage */
+const dlg=$("stage"),frame=$("frame");let cur=0;
+function list(){return shown.length?shown:D.map((_,i)=>i)}
+function show(i){
+  cur=i;const d=D[i];
+  $("stImg").src=`${d.id}.webp`;$("stImg").alt=`${d.n} AIQR standee with QR code`;
+  $("stName").textContent=d.n;$("stKind").textContent=d.c+" demo";
+  const wa=$("stWa");wa.href=waHref(d);wa.innerHTML=I.wa+"Send on WhatsApp";
+  const L=list();$("dots").innerHTML=L.map(k=>`<i class="${k===i?"on":""}"></i>`).join("");
+  frame.classList.remove("lock");void frame.offsetWidth;frame.classList.add("lock");
+}
+function step(n){const L=list();const k=Math.max(L.indexOf(cur),0);show(L[(k+n+L.length)%L.length])}
+function open(i){show(i);dlg.showModal();history.pushState({stage:1},"");}
+function close(){if(history.state&&history.state.stage)history.back();else dlg.close()}
+addEventListener("popstate",()=>{if(dlg.open)dlg.close()});
+dlg.addEventListener("cancel",e=>{e.preventDefault();close()});
+$("stClose").addEventListener("click",close);
+$("stPrev").addEventListener("click",()=>step(-1));
+$("stNext").addEventListener("click",()=>step(1));
+addEventListener("keydown",e=>{if(!dlg.open)return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let sx=null;
+frame.addEventListener("pointerdown",e=>{sx=e.clientX});
+frame.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+
 grid.addEventListener("click",e=>{
-  const z=e.target.closest("[data-zoom]");
-  if(z){show(+z.dataset.zoom);lb.showModal();return}
-  const c=e.target.closest("[data-copy]");
-  if(c){const d=D[+c.dataset.i],k=c.dataset.copy;
-    if(k==="u")copy(d.u,c,"Username");else if(k==="p")copy(d.p,c,"Password");else copy(msg(d),c,d.n+" details")}
+  const s=e.target.closest("[data-show]");if(s){open(+s.dataset.show);return}
+  const lg=e.target.closest("[data-login]");if(lg){const d=D[+lg.dataset.login];try{navigator.clipboard.writeText(d.p).then(()=>toast(`Opening Studio as ${d.u}. Password copied`),()=>{})}catch(_){}return}
+  const c=e.target.closest("[data-copy]");if(!c)return;
+  const d=D[+c.dataset.i],k=c.dataset.copy;
+  if(k==="u")copy(d.u,c,"Username");else if(k==="p")copy(d.p,c,"Password");else copy(msg(d),c,d.n+" details");
 });
-$("prev").addEventListener("click",()=>step(-1));
-$("next").addEventListener("click",()=>step(1));
-$("close").addEventListener("click",()=>lb.close());
-lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
-addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 
 addEventListener("claude:export",e=>e.detail.setRows("#grid",D.map(d=>({Business:d.n,Type:d.c,Username:d.u,Password:d.p,"AIQR page":d.q,Login:LOGIN}))));
 }
